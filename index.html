@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Be My Valentine?</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- STAGE 1: The Gatekeeper -->
+        <div id="stage1" class="stage">
+            <img id="main-img" src="https://media.tenor.com/K2SGD8XbI0AAAAAi/cute-kitty-best-kitty.gif" alt="Pleading Cat" class="responsive-img">
+            <h1 class="header-text">Will you be my Valentine?</h1>
+            <div class="buttons">
+                <!-- Note: onclick logic moved to script.js event listeners mostly, but keeping inline for simplicity in some parts -->
+                <button class="btn yes-btn" onclick="nextStage(2)">Yes</button>
+                <button class="btn no-btn" onmouseover="moveNoButton()" onclick="moveNoButton()" ontouchstart="moveNoButton()">No</button>
+            </div>
+        </div>
+
+        <!-- STAGE 2: The Quiz -->
+        <div id="stage2" class="stage hidden">
+            <h1 class="header-text">Wait! Are we compatible? 🧐</h1>
+            <div class="quiz-container">
+                <p>Question 1: Who is the best?</p>
+                <div class="buttons">
+                    <button class="btn yes-btn" onclick="nextQuestion(1)">Me (The User)</button>
+                    <button class="btn yes-btn" onclick="nextQuestion(1)">You (The Creator)</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- STAGE 3: The Contract -->
+        <div id="stage3" class="stage hidden">
+            <h1 class="header-text">Terms & Conditions 📜</h1>
+            <div id="contract-scroll" class="scroll-box">
+                <p>By clicking "I Agree", you (The Valentine) agree to the following binding terms:</p>
+                <ul>
+                    <li>1. Always pick the restaurant.</li>
+                    <li>2. Unlimited head scratches are mandatory.</li>
+                    <li>3. You cannot get mad at my bad jokes.</li>
+                    <li>4. Snacks must be provided upon request (24/7).</li>
+                    <li>5. No take-backs allowed.</li>
+                    <li>6. You admit I am right 99% of the time.</li>
+                    <li>7. The other 1% is a rounding error.</li>
+                    <li>8. Keep scrolling...</li>
+                    <li>...</li>
+                    <li>...</li>
+                    <li>...</li>
+                    <li>Almost there...</li>
+                    <li>...</li>
+                    <li>...</li>
+                    <li>...</li>
+                    <li>...</li>
+                    <li>FINE PRINT: You also owe me a pizza.</li>
+                </ul>
+            </div>
+            <button id="agree-btn" class="btn yes-btn disabled" onclick="nextStage(4)">I Agree</button>
+        </div>
+
+        <!-- STAGE 4: Minigame -->
+        <div id="stage4" class="stage hidden">
+            <h1 class="header-text">Collect 10 Hearts to Win! 💖</h1>
+            <p id="score">Score: 0/10</p>
+            <canvas id="gameCanvas" width="320" height="320"></canvas>
+            <div class="buttons">
+                 <!-- Controls hint -->
+                 <p>Tap / Click to Jump!</p>
+            </div>
+        </div>
+        
+        <!-- STAGE 5: The Heart Heist -->
+        <div id="stage5" class="stage hidden">
+            <h1 class="header-text">THE HEART VAULT 🔐</h1>
+            <p>Enter the passcode to steal my heart.</p>
+            <p><em>Hint: It's the universal password.</em></p>
+            <div class="keypad-display" id="vault-display">----</div>
+            <div class="keypad">
+                <button class="btn key-btn" onclick="enterDigit(1)">1</button>
+                <button class="btn key-btn" onclick="enterDigit(2)">2</button>
+                <button class="btn key-btn" onclick="enterDigit(3)">3</button>
+                <button class="btn key-btn" onclick="enterDigit(4)">4</button>
+                <button class="btn key-btn" onclick="enterDigit(5)">5</button>
+                <button class="btn key-btn" onclick="enterDigit(6)">6</button>
+                <button class="btn key-btn" onclick="enterDigit(7)">7</button>
+                <button class="btn key-btn" onclick="enterDigit(8)">8</button>
+                <button class="btn key-btn" onclick="enterDigit(9)">9</button>
+                <button class="btn key-btn" onclick="clearVault()">C</button>
+                <button class="btn key-btn" onclick="enterDigit(0)">0</button>
+                <button class="btn key-btn" onclick="submitVault()">↵</button>
+            </div>
+        </div>
+        
+        <!-- STAGE 6: Comedy Club -->
+        <div id="stage6" class="stage hidden">
+            <h1 class="header-text">The Comedy Club 🎤</h1>
+            <p>I will now tell you jokes until you laugh.</p>
+            <p id="joke-display" class="joke-text">...</p>
+            <div class="meter-container">
+                <div id="laughter-meter" class="meter-fill"></div>
+            </div>
+            <p>Laughter Meter: <span id="laughter-percent">0%</span></p>
+            <button class="btn yes-btn" onclick="laugh()">HAHAHA 😂</button>
+        </div>
+
+        <!-- STAGE 7: Whack-a-Red-Flag -->
+        <div id="stage7" class="stage hidden">
+            <h1 class="header-text">Whack-a-Red-Flag 🚩</h1>
+            <p>Smash the red flags! Don't hit the green ones!</p>
+            <p>Score: <span id="flag-score">0</span>/10</p>
+            <div class="grid-game" id="flag-grid">
+                <!-- 9 holes generated by JS -->
+            </div>
+        </div>
+
+        <!-- STAGE 8: Commitment Monster -->
+        <div id="stage8" class="stage hidden">
+            <h1 class="header-text">BOSS FIGHT: The Commitment Monster 👾</h1>
+            <p>Defeat it to prove your love!</p>
+            <div class="boss-container">
+                <div class="health-bar-container">
+                    <div id="boss-health" class="health-fill"></div>
+                </div>
+                <div id="boss" class="boss" onclick="hitBoss()">👾</div>
+            </div>
+            <p>Click rapidly!</p>
+        </div>
+
+        <!-- STAGE 9: CAPTCHA -->
+        <div id="stage9" class="stage hidden">
+            <h1 class="header-text">Security Check 🤖</h1>
+            <p>Select all images that contain:</p>
+            <h3>A REASON TO SAY NO</h3>
+            <div class="captcha-grid" id="captcha-grid">
+                <!-- Javascript will fill this -->
+            </div>
+            <div class="captcha-controls">
+                <button class="btn key-btn" onclick="verifyCaptcha()">Verify</button>
+            </div>
+            <button id="skip-captcha-btn" class="btn yes-btn hidden" onclick="nextStage(10)">I can't find any! I surrender! ❤️</button>
+        </div>
+
+        <!-- FINAL SUCCESS -->
+        <div id="success-content" class="stage hidden">
+            <img src="https://media.tenor.com/gUiu1zyxfzYAAAAi/bear-kiss-bear-kisses.gif" alt="Happy Cat" class="responsive-img">
+            <h1 class="header-text">YAY! You survived the Gauntlet! ❤️</h1>
+            <p>You are officially legally bound now.</p>
+        </div>
+    </div>
+    <script src="script.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+</body>
+</html>
